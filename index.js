@@ -1,10 +1,14 @@
-const express = require("express");
-const app = express();
+import { configureStore } from '@reduxjs/toolkit';
+import userReducer from './userslice';
+import counterReducer from './counterSlice';
+import productReducer from './productSlice';
+import cartReducer from './cartSlice';
 
-app.get("/ping", (req, res) => {
-  res.send("pong");
-});
-
-app.listen(3000, () => {
-  console.log("Server running on port 3000");
+export const store = configureStore({
+  reducer: {
+    users: userReducer,
+    counter: counterReducer,
+    products: productReducer,
+    cart: cartReducer,
+  },
 });
